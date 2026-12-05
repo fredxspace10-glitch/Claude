@@ -67,3 +67,22 @@ python cli.py mi_video.mp4        # también funciona con un vídeo de tu PC
 ## Monetización y derechos de autor
 
 TikTok (Creator Rewards) y Facebook solo pagan por **contenido original**. Si el directo no es tuyo, volver a subirlo aunque esté editado suele dar "contenido no original" (sin monetización) o reclamaciones de copyright. Úsalo con tus propios directos o con permiso por escrito del creador. Muchos canales grandes tienen programas oficiales de clippers.
+
+## Skill de Claude Code: estilos de video
+
+En `.claude/skills/estilos-video/` hay una skill para **Claude Code** que aplica estilos virales a cualquier vídeo (por ejemplo, a los clips de `CLIPS/`):
+
+- **12 estilos de subtítulos animados**: `hormozi`, `mrbeast`, `karaoke`, `caja`, `clasico`, `minimal`, `neon`, `comic`, `aparece`, `verde`, `rojo`, `centro`.
+- **Looks de color**: vivo, cine, vintage, byn, noir, vhs, glitch, cálido, frío, sueño, drama.
+- **Movimiento**: punch zoom, zoom lento, temblor, pulso. **Formatos**: vertical, cuadrado, horizontal…
+- **Presets**: podcast, youtuber, misterio, estetico, gaming, retro, motivacion, meme, cine.
+
+Si abres Claude Code dentro de esta carpeta, la skill ya está activa: pídele *"ponle subtítulos estilo mrbeast a CLIPS/.../destacado_01.mp4"*.
+Para tenerla en **todos tus proyectos**, haz doble clic en `.claude/skills/estilos-video/instalar.bat` (Windows) o ejecuta `instalar.sh` (macOS/Linux).
+
+También funciona sin Claude:
+```bash
+python .claude/skills/estilos-video/scripts/estilos.py --lista
+python .claude/skills/estilos-video/scripts/estilos.py mi_clip.mp4 --preset-estilo podcast --titulo "EL SECRETO"
+python .claude/skills/estilos-video/scripts/estilos.py mi_clip.mp4 --muestras   # un vídeo de prueba por estilo
+```
