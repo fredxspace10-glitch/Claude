@@ -3,59 +3,58 @@
 body{width:1640px;height:624px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#060914;position:relative;color:#fff}
 .sky{position:absolute;inset:0;background:
  radial-gradient(ellipse 520px 640px at 50% -12%,rgba(255,214,120,.42),transparent 70%),
- radial-gradient(ellipse 900px 300px at 50% 110%,rgba(16,185,129,.35),transparent 70%),
+ radial-gradient(ellipse 900px 300px at 50% 110%,rgba(168,85,247,.28),transparent 70%),
  radial-gradient(ellipse 500px 400px at 5% 20%,rgba(59,130,246,.30),transparent 70%),
  radial-gradient(ellipse 500px 400px at 95% 20%,rgba(59,130,246,.30),transparent 70%),
- linear-gradient(#0a1230,#060914 60%,#04150f)}
+ linear-gradient(#0d0f24,#060914 60%,#0b0614)}
 /* rayos de reflector */
 .beam{position:absolute;top:-60px;width:260px;height:760px;background:linear-gradient(rgba(255,236,180,.22),transparent 75%);filter:blur(6px);transform-origin:top center}
-.b1{left:110px;transform:rotate(-24deg)}.b2{right:110px;transform:rotate(24deg)}
+.b1{left:200px;transform:rotate(-24deg)}.b2{right:200px;transform:rotate(24deg)}
 .lights{position:absolute;top:26px;display:grid;grid-template-columns:repeat(4,14px);gap:7px}
 .lights i{width:14px;height:14px;border-radius:50%;background:#fff8e1;box-shadow:0 0 14px 4px rgba(255,236,180,.8)}
-.l1{left:150px}.l2{right:150px}
-/* césped en perspectiva */
-.field{position:absolute;left:-200px;right:-200px;bottom:-140px;height:300px;transform:perspective(500px) rotateX(62deg);
- background:repeating-linear-gradient(90deg,#0d5c3a 0 110px,#0b4f32 110px 220px);opacity:.75;
- mask-image:linear-gradient(transparent,#000 55%)}
-.field::after{content:"";position:absolute;left:50%;top:40%;width:340px;height:340px;margin-left:-170px;border:4px solid rgba(255,255,255,.35);border-radius:50%}
+.l1{left:240px}.l2{right:240px}
+.curtain{position:absolute;top:0;bottom:0;width:230px;background:repeating-linear-gradient(90deg,#4a0b16 0 18px,#7f1d2d 18px 34px,#3a0811 34px 46px);box-shadow:inset 0 -80px 80px rgba(0,0,0,.6)}
+.cl{left:0;border-radius:0 0 120px 0;mask-image:linear-gradient(90deg,#000 60%,transparent)}
+.cr{right:0;border-radius:0 0 0 120px;mask-image:linear-gradient(270deg,#000 60%,transparent)}
+.stage{position:absolute;left:50%;bottom:-150px;width:1100px;height:260px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,214,120,.35),rgba(120,60,10,.15) 50%,transparent 70%)}
 .dust{position:absolute;inset:0;background-image:radial-gradient(#fff7 1px,transparent 1.5px);background-size:90px 70px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 60%)}
 .wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:40px;padding-bottom:20px}
-.ball{width:170px;height:170px;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(255,214,120,.35));transform:rotate(-12deg)}
+.ball{width:170px;height:170px;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(255,214,120,.35));transform:rotate(-6deg)}
 .shadow{position:absolute;left:50%;}
 h1{font-weight:900;font-size:128px;letter-spacing:-2px;line-height:.92;text-transform:uppercase;position:relative}
 h1 .t{display:block;background:linear-gradient(180deg,#fffbe8 0%,#ffd76a 45%,#f59e0b 70%,#fde68a 100%);-webkit-background-clip:text;color:transparent;position:relative;z-index:2}
 h1 .x{position:absolute;inset:0;color:#7c4a03;z-index:1;
  text-shadow:1px 1px 0 #8a5404,2px 2px 0 #7c4a03,3px 3px 0 #6e4103,4px 4px 0 #603802,5px 5px 0 #522f02,6px 6px 0 #452701,7px 7px 0 #381f01,8px 8px 0 #2b1701,10px 14px 26px rgba(0,0,0,.7)}
 .sub{margin-top:18px;display:flex;align-items:center;gap:14px}
-.badge{font:800 26px 'Inter';letter-spacing:1px;padding:8px 16px 8px 14px;border-radius:10px;background:linear-gradient(135deg,#10b981,#0ea5e9);box-shadow:0 6px 0 #075e57,0 10px 24px rgba(16,185,129,.45);transform:translateY(-3px)}
+.badge{font:800 26px 'Inter';letter-spacing:1px;padding:8px 16px 8px 14px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#6366f1);box-shadow:0 6px 0 #4c1d95,0 10px 24px rgba(168,85,247,.5);transform:translateY(-3px)}
 .line{font:600 25px 'Inter';letter-spacing:4px;text-transform:uppercase;color:#e7ecf7}
 .line b{color:#ffd76a;font-weight:800}
 </style></head><body>
 <div class="sky"></div><div class="beam b1"></div><div class="beam b2"></div>
 <div class="lights l1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="lights l2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="field"></div><div class="dust"></div>
+<div class="curtain cl"></div><div class="curtain cr"></div><div class="stage"></div><div class="dust"></div>
 <div class="wrap">
  <svg class="ball" viewBox="0 0 200 200">
   <defs>
-   <radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></radialGradient>
-   <radialGradient id="p" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#030712"/></radialGradient>
-   <radialGradient id="hl" cx="35%" cy="28%" r="30%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-   <clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath>
+   <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3f52"/><stop offset="1" stop-color="#0b0b14"/></linearGradient>
+   <linearGradient id="sd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f1f2e"/><stop offset="1" stop-color="#050508"/></linearGradient>
+   <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".5" stop-color="#f5b82e"/><stop offset="1" stop-color="#a86a05"/></linearGradient>
+   <clipPath id="top"><path d="M28 58 L168 22 L176 52 L36 88Z"/></clipPath>
+   <clipPath id="bar"><rect x="30" y="92" width="146" height="30"/></clipPath>
   </defs>
-  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
-  <g clip-path="url(#c)" fill="url(#p)" stroke="#9ca3af" stroke-width="1.5">
-   <polygon points="100,72 127,92 117,124 83,124 73,92"/>
-   <polygon points="100,4 122,18 116,40 84,40 78,18"/>
-   <polygon points="170,62 194,70 196,100 176,108 158,86"/>
-   <polygon points="156,150 178,160 166,190 140,188 138,162"/>
-   <polygon points="44,150 62,162 60,188 34,190 22,160"/>
-   <polygon points="30,62 42,86 24,108 4,100 6,70"/>
-  </g>
-  <g stroke="#9ca3af" stroke-width="2" fill="none" clip-path="url(#c)">
-   <path d="M100 72 V40 M127 92 L158 86 M117 124 L138 162 M83 124 L62 162 M73 92 L42 86"/>
-  </g>
-  <circle cx="100" cy="100" r="96" fill="url(#hl)"/>
+  <path d="M176 92 L188 84 L188 176 L176 186Z" fill="url(#sd)"/>
+  <path d="M30 92 L176 92 L188 84 L42 84Z" fill="#55556b"/>
+  <rect x="30" y="92" width="146" height="94" rx="6" fill="url(#bd)"/>
+  <g clip-path="url(#bar)"><rect x="30" y="92" width="146" height="30" fill="#f8fafc"/>
+   <g fill="#0b0b14"><path d="M40 92h22l-18 30H22z M84 92h22l-18 30H66z M128 92h22l-18 30h-22z M172 92h22l-18 30h-22z"/></g></g>
+  <path d="M36 88 L176 52 L180 62 L40 98Z" fill="#2a2a3a"/>
+  <path d="M28 58 L168 22 L176 52 L36 88Z" fill="#f8fafc"/>
+  <g clip-path="url(#top)" fill="#0b0b14"><path d="M40 55 L60 50 L66 80 L46 85Z M82 44 L102 39 L108 69 L88 74Z M124 33 L144 28 L150 58 L130 63Z"/></g>
+  <circle cx="36" cy="90" r="9" fill="url(#gd)"/>
+  <rect x="48" y="138" width="110" height="10" rx="5" fill="url(#gd)" opacity=".95"/>
+  <rect x="48" y="158" width="72" height="10" rx="5" fill="#a855f7" opacity=".9"/>
+  <polygon points="138,152 162,163 138,174" fill="#fff"/>
  </svg>
  <div>
   <h1><span class="x">Argos Clips</span><span class="t">Argos Clips</span></h1>
