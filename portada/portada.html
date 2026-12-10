@@ -1,39 +1,65 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1640px;height:624px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#07060d;position:relative;color:#fff}
-.bg{position:absolute;inset:0;background:
- radial-gradient(ellipse 600px 420px at 18% 30%,rgba(124,58,237,.55),transparent 70%),
- radial-gradient(ellipse 620px 420px at 85% 75%,rgba(6,182,212,.45),transparent 70%),
- radial-gradient(ellipse 500px 300px at 55% 0%,rgba(236,72,153,.25),transparent 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
-.strip{position:absolute;left:-40px;right:-40px;height:64px;background:#000c;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22;
- background-image:repeating-linear-gradient(90deg,transparent 0 22px,#ffffff30 22px 44px,transparent 44px 60px);background-size:60px 16px;background-repeat:repeat-x;background-position:0 8px,0 40px}
-.strip::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#ffffff30 22px 44px,transparent 44px 60px);background-size:60px 16px;background-repeat:repeat-x;background-position:0 40px}
-.s1{top:30px;transform:rotate(-3deg)}.s2{bottom:30px;transform:rotate(-3deg)}
-.center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:36px}
-.eye{width:150px;height:150px;border-radius:50%;background:conic-gradient(from 200deg,#7c3aed,#ec4899,#06b6d4,#7c3aed);padding:6px;box-shadow:0 0 60px rgba(124,58,237,.7),0 0 120px rgba(6,182,212,.35)}
-.eye .in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1a1033,#07060d);display:flex;align-items:center;justify-content:center;position:relative}
-.eye .in::before{content:"";position:absolute;inset:16px;border-radius:50%;border:2px dashed #ffffff30}
-.play{width:0;height:0;border-left:50px solid #fff;border-top:30px solid transparent;border-bottom:30px solid transparent;margin-left:14px;filter:drop-shadow(0 0 18px rgba(236,72,153,.9))}
-h1{font-weight:900;font-size:118px;letter-spacing:-3px;line-height:.9;text-transform:uppercase}
-h1 .a{background:linear-gradient(90deg,#fff,#e9d5ff);-webkit-background-clip:text;color:transparent}
-h1 .b{background:linear-gradient(90deg,#ec4899,#8b5cf6 45%,#22d3ee);-webkit-background-clip:text;color:transparent}
-.tag{margin-top:22px;font-family:'Inter';font-weight:600;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#cbd5e1;display:flex;align-items:center;gap:18px}
-.tag .dot{width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 14px #ef4444}
-.rec{position:absolute;top:118px;right:150px;font:700 22px 'JetBrains Mono';letter-spacing:3px;color:#fff;display:flex;gap:10px;align-items:center;opacity:.85}
-.rec i{width:14px;height:14px;border-radius:50%;background:#ef4444;box-shadow:0 0 12px #ef4444}
-.tc{position:absolute;bottom:118px;left:150px;font:500 20px 'JetBrains Mono';color:#ffffff80;letter-spacing:2px}
-.corner{position:absolute;width:44px;height:44px;border-color:#ffffffaa;border-style:solid}
-.c1{top:110px;left:110px;border-width:3px 0 0 3px}.c2{top:110px;right:110px;border-width:3px 3px 0 0}
-.c3{bottom:110px;left:110px;border-width:0 0 3px 3px}.c4{bottom:110px;right:110px;border-width:0 3px 3px 0}
+body{width:1640px;height:624px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#060914;position:relative;color:#fff}
+.sky{position:absolute;inset:0;background:
+ radial-gradient(ellipse 520px 640px at 50% -12%,rgba(255,214,120,.42),transparent 70%),
+ radial-gradient(ellipse 900px 300px at 50% 110%,rgba(16,185,129,.35),transparent 70%),
+ radial-gradient(ellipse 500px 400px at 5% 20%,rgba(59,130,246,.30),transparent 70%),
+ radial-gradient(ellipse 500px 400px at 95% 20%,rgba(59,130,246,.30),transparent 70%),
+ linear-gradient(#0a1230,#060914 60%,#04150f)}
+/* rayos de reflector */
+.beam{position:absolute;top:-60px;width:260px;height:760px;background:linear-gradient(rgba(255,236,180,.22),transparent 75%);filter:blur(6px);transform-origin:top center}
+.b1{left:110px;transform:rotate(-24deg)}.b2{right:110px;transform:rotate(24deg)}
+.lights{position:absolute;top:26px;display:grid;grid-template-columns:repeat(4,14px);gap:7px}
+.lights i{width:14px;height:14px;border-radius:50%;background:#fff8e1;box-shadow:0 0 14px 4px rgba(255,236,180,.8)}
+.l1{left:150px}.l2{right:150px}
+/* césped en perspectiva */
+.field{position:absolute;left:-200px;right:-200px;bottom:-140px;height:300px;transform:perspective(500px) rotateX(62deg);
+ background:repeating-linear-gradient(90deg,#0d5c3a 0 110px,#0b4f32 110px 220px);opacity:.75;
+ mask-image:linear-gradient(transparent,#000 55%)}
+.field::after{content:"";position:absolute;left:50%;top:40%;width:340px;height:340px;margin-left:-170px;border:4px solid rgba(255,255,255,.35);border-radius:50%}
+.dust{position:absolute;inset:0;background-image:radial-gradient(#fff7 1px,transparent 1.5px);background-size:90px 70px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 60%)}
+.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:40px;padding-bottom:20px}
+.ball{width:170px;height:170px;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(255,214,120,.35));transform:rotate(-12deg)}
+.shadow{position:absolute;left:50%;}
+h1{font-weight:900;font-size:128px;letter-spacing:-2px;line-height:.92;text-transform:uppercase;position:relative}
+h1 .t{display:block;background:linear-gradient(180deg,#fffbe8 0%,#ffd76a 45%,#f59e0b 70%,#fde68a 100%);-webkit-background-clip:text;color:transparent;position:relative;z-index:2}
+h1 .x{position:absolute;inset:0;color:#7c4a03;z-index:1;
+ text-shadow:1px 1px 0 #8a5404,2px 2px 0 #7c4a03,3px 3px 0 #6e4103,4px 4px 0 #603802,5px 5px 0 #522f02,6px 6px 0 #452701,7px 7px 0 #381f01,8px 8px 0 #2b1701,10px 14px 26px rgba(0,0,0,.7)}
+.sub{margin-top:18px;display:flex;align-items:center;gap:14px}
+.badge{font:800 26px 'Inter';letter-spacing:1px;padding:8px 16px 8px 14px;border-radius:10px;background:linear-gradient(135deg,#10b981,#0ea5e9);box-shadow:0 6px 0 #075e57,0 10px 24px rgba(16,185,129,.45);transform:translateY(-3px)}
+.line{font:600 25px 'Inter';letter-spacing:4px;text-transform:uppercase;color:#e7ecf7}
+.line b{color:#ffd76a;font-weight:800}
 </style></head><body>
-<div class="bg"></div><div class="grid"></div>
-<div class="strip s1"></div><div class="strip s2"></div>
-<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-<div class="rec"><i></i>REC</div><div class="tc">00:00:24:07</div>
-<div class="center">
- <div class="eye"><div class="in"><div class="play"></div></div></div>
- <div><h1><span class="a">Argos</span> <span class="b">Clips</span></h1>
- <div class="tag"><span class="dot"></span>Los mejores momentos, en un clip</div></div>
+<div class="sky"></div><div class="beam b1"></div><div class="beam b2"></div>
+<div class="lights l1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="lights l2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="field"></div><div class="dust"></div>
+<div class="wrap">
+ <svg class="ball" viewBox="0 0 200 200">
+  <defs>
+   <radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></radialGradient>
+   <radialGradient id="p" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#030712"/></radialGradient>
+   <radialGradient id="hl" cx="35%" cy="28%" r="30%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <g clip-path="url(#c)" fill="url(#p)" stroke="#9ca3af" stroke-width="1.5">
+   <polygon points="100,72 127,92 117,124 83,124 73,92"/>
+   <polygon points="100,4 122,18 116,40 84,40 78,18"/>
+   <polygon points="170,62 194,70 196,100 176,108 158,86"/>
+   <polygon points="156,150 178,160 166,190 140,188 138,162"/>
+   <polygon points="44,150 62,162 60,188 34,190 22,160"/>
+   <polygon points="30,62 42,86 24,108 4,100 6,70"/>
+  </g>
+  <g stroke="#9ca3af" stroke-width="2" fill="none" clip-path="url(#c)">
+   <path d="M100 72 V40 M127 92 L158 86 M117 124 L138 162 M83 124 L62 162 M73 92 L42 86"/>
+  </g>
+  <circle cx="100" cy="100" r="96" fill="url(#hl)"/>
+ </svg>
+ <div>
+  <h1><span class="x">Argos Clips</span><span class="t">Argos Clips</span></h1>
+  <div class="sub"><span class="badge">3D</span><span class="line">Historias reales que <b>inspiran</b></span></div>
+ </div>
 </div>
 </body></html>
